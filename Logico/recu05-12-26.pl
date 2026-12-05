@@ -11,7 +11,7 @@ autoescuela(laPrudente,[alfred]).
 tieneInfracciones(toretto,[velocidad(180,avenida),semaforoEnRojo]).
 tieneInfracciones(meteoro,[velocidad(190,autopista),celular]).
 tieneInfracciones(pierre,[velocidad(70,avenida),estacionamiento(dobleFila),siCinturon([pierre,patan])]).
-tieneInfracciones(cruella,[alcoholemia(0.8),siCinturon([pongo,perdita,lucky])]).
+tieneInfracciones(cruella,[alcoholemia(0.8),sinCinturon([pongo,perdita,lucky])]).
 esCopiloto(patan,pierre).
 tieneInfracciones(Multado,Infracciones):-
     esCopiloto(Multado,Conductor),
@@ -65,5 +65,5 @@ multaCorrespondiente(Infraccion,Multa):-
     Multa is 30000 + extra.
 extraMultaGrave(velocidad(Velocidad,Via),Extra):-
     velocidadMaxima(Via,VelocidadMaxima),
-    Extra is (Velocidad - VelocidadMaxima) * 1000.
+    Extra is ((Velocidad - VelocidadMaxima) * 1000).
 extraMultaGrave(alcoholemia(Graduacion),5000).
