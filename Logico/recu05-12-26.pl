@@ -1,12 +1,14 @@
+:- discontiguous tieneInfracciones/2.
+:- discontiguous esGrave/1. 
 /*racers*/
-licenciaProfecional(meteoro)
-licenciaProfecional(cruella)
+licenciaProfecional(meteoro).
+licenciaProfecional(cruella).
 registro([toretto,meteoro,pierre,patan,cruella,alfred]).
 estaRegistrado(Conductor):- 
     registro(ConductoresRegistrados), 
     member(Conductor,ConductoresRegistrados).
-autoescuella(laFuriosa,[toretto]).
-autoescuella(elVolante,[meteoro,pierre]).
+autoescuela(laFuriosa,[toretto]).
+autoescuela(elVolante,[meteoro,pierre]).
 autoescuela(laPrudente,[alfred]).
 tieneInfracciones(toretto,[velocidad(180,avenida),semaforoEnRojo]).
 tieneInfracciones(meteoro,[velocidad(190,autopista),celular]).
@@ -40,7 +42,7 @@ formaTemerarios(Escuela):-
     cometioAlgoGrave(Conductor).
 /*Aqui no ha pasado nada...*/
 conservaLaHabilitacion(Escuela):-
-    autoescuela(Escuela,Egresados),
+    autoescuela(Escuela,_),
     forall(egresadoProfecional(Escuela,Egresado),not(cometioAlgoGrave(Egresado))).
 egresadoProfecional(Escuela,Egresado):-
     autoescuela(Escuela,Egresados),
@@ -49,8 +51,7 @@ egresadoProfecional(Escuela,Egresado):-
 /*¿Que te puedo cobrar?*/
 totalMultas(Conductor,TotalMultas):-
     tieneInfracciones(Conductor,Infracciones),
-    member(Infraccion,Infracciones),
-    findall(Multa,multaCorrespondiente(Infraccion,Multa),Multas),
+    findall(Multa,(member(Infraccion,Infracciones),multaCorrespondiente(Infraccion,Multa)),Multas),
     sumlist(Multas,TotalMultas).
 totalMultas(Conductor,0):-
     not(tieneInfracciones(Conductor,_)).
@@ -61,9 +62,9 @@ multaCorrespondiente(Infraccion,30000):-
     not(extraMultaGrave(Infraccion,_)).
 multaCorrespondiente(Infraccion,Multa):-
     esGrave(Infraccion),
-    extraMultaGrave(Infraccion,extra).
-    Multa is 30000 + extra.
+    extraMultaGrave(Infraccion,Extra),
+    Multa is 30000 + Extra.
 extraMultaGrave(velocidad(Velocidad,Via),Extra):-
     velocidadMaxima(Via,VelocidadMaxima),
     Extra is ((Velocidad - VelocidadMaxima) * 1000).
-extraMultaGrave(alcoholemia(Graduacion),5000).
+extraMultaGrave(alcoholemia(_),5000).
